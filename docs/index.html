@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111f2b">
+  <meta name="description" content="人们从河底走过，脚步声传到了云上。一片逆鳞，换来人间的第一场雨。">
+  <title>应龙 · 唤雨</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="assets/mist.webp">
+  <link rel="preload" as="image" href="assets/title.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/meshopt.js"></script>
+  <script defer src="assets/flight.js"></script>
+  <script defer src="assets/muscles.js"></script>
+  <script defer src="rain.js"></script>
+  <script defer src="assets/yinglong.js"></script>
+</head>
+<body>
+  <div class="journey" id="journey">
+    <div id="panorama" aria-hidden="true">
+      <img id="mist" src="assets/mist.webp" alt="" fetchpriority="high">
+      <img id="sky" src="assets/sky.webp" alt="">
+      <picture>
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/valley-p.webp">
+        <img id="valley" src="assets/valley.webp" alt="">
+      </picture>
+      <img id="stars" src="assets/stars.webp" alt="" fetchpriority="low">
+      <img id="lake" src="assets/lake.webp" alt="" fetchpriority="low">
+      <picture>
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/valley-p.webp">
+        <img id="plain" src="assets/valley.webp" alt="">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/spring-p.webp">
+        <img id="spring" src="assets/spring.webp" alt="" fetchpriority="low">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/village-p.webp">
+        <img id="village" src="assets/village.webp" alt="" fetchpriority="low">
+      </picture>
+      <div id="exposure"></div>
+      <canvas id="lights"></canvas>
+      <canvas id="dragon"></canvas>
+      <div id="standin">
+        <img src="assets/pose-0.webp" alt="" fetchpriority="high">
+        <img src="assets/pose-1.webp" alt="" fetchpriority="low" hidden>
+        <img data-flight alt="" hidden>
+      </div>
+      <div id="veil"></div>
+      <canvas id="sparks"></canvas>
+      <div id="edge"></div>
+    </div>
+
+    <header class="masthead">
+      <button type="button" class="brand" aria-label="回到开场" title="回到开场" data-go="0">
+        <canvas width="224" height="224" class="brand-mark" aria-hidden="true"></canvas>
+      </button>
+      <div class="utilities">
+        <button type="button" id="projection" aria-label="连续播放" title="连续播放" aria-pressed="false"><i class="play-mark" aria-hidden="true"></i></button>
+        <button type="button" id="sound" aria-label="开启声音" aria-pressed="false" title="开启声音">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <main aria-label="应龙唤雨">
+      <section class="scene welcome" aria-labelledby="headline">
+        <h1 id="headline">
+          <img src="assets/title.webp" alt="应龙 · 唤雨" fetchpriority="high">
+          <span class="seal" aria-hidden="true">應龍</span>
+        </h1>
+        <p class="english" lang="en"><i></i>The Raincaller<i></i></p>
+        <div class="slot"><button type="button" class="action" id="enter"><span>入云听雨</span><i class="play-mark" aria-hidden="true"></i></button></div>
+      </section>
+      <section class="scene wake">
+        <p>那一年，</p>
+        <h2>雨季迟迟未到。</h2>
+      </section>
+      <section class="scene drought">
+        <p>渡口空了。</p>
+        <h2>河床上，走出了一条路。</h2>
+      </section>
+      <section class="scene listen">
+        <p>云海深处，</p>
+        <h2>应龙听见了脚步声。</h2>
+      </section>
+      <section class="scene close gift">
+        <h2>赠鳞</h2>
+        <p>应龙低下头，<br>摘下颈间的一片逆鳞。</p>
+      </section>
+      <section class="scene close dew">
+        <h2>凝露</h2>
+        <p>每穿过一层云，<br>鳞上便多一颗露珠。</p>
+      </section>
+      <section class="scene close drop">
+        <h2>初雨</h2>
+        <p>落到人间时，<br>鳞已化作一滴雨。</p>
+      </section>
+      <section class="scene lake">
+        <p>只一声，</p>
+        <h2>整座山谷都有了回音。</h2>
+        <div class="slot"><button type="button" class="action" id="release"><span>唤一场雨</span><i class="droplet" aria-hidden="true"></i></button></div>
+      </section>
+      <section class="scene spring">
+        <p>河底的那条路，</p>
+        <h2>又成了河。</h2>
+      </section>
+      <section class="scene dusk">
+        <p>万家灯火次第亮起。</p>
+        <h2>应龙归入云海。</h2>
+      </section>
+      <section class="scene finale">
+        <h2>后来，人们把那场雨，<br>叫作<em>春天</em>。</h2>
+      </section>
+    </main>
+
+    <footer class="deck">
+      <nav class="progress" aria-label="播放进度">
+        <span id="number">01</span>
+        <div class="rail">
+          <div class="line"><div id="travel"></div></div>
+        </div>
+        <span>11</span>
+      </nav>
+      <button type="button" id="advance" aria-label="前往下一幕"><span id="action-hint">滚动探索</span><i class="down" aria-hidden="true"></i></button>
+      <button type="button" id="palette" aria-label="幻化应龙，当前月白"><span>幻化应龙</span><i class="pearl" aria-hidden="true"></i></button>
+      <span id="gesture"></span>
+    </footer>
+    <div id="notice" role="status"></div>
+    <div id="announcer" role="status" class="sr-only"></div>
+  </div>
+  <div id="distance" aria-hidden="true"></div>
+  <audio id="score" preload="none" loop src="assets/raincaller.mp3"></audio>
+  <audio id="plip" preload="none" src="assets/plip.mp3"></audio>
+  <audio id="rain" preload="none" loop src="assets/showers.mp3"></audio>
+  <noscript>请启用 JavaScript，跟随应龙入云听雨。</noscript>
+</body>
+</html>
