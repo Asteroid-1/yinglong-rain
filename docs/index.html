@@ -11,41 +11,37 @@
   <link rel="preload" as="image" href="assets/title.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script defer src="assets/meshopt.js"></script>
-  <script defer src="assets/flight.js"></script>
-  <script defer src="assets/muscles.js"></script>
-  <script defer src="rain.js"></script>
-  <script defer src="assets/yinglong.js"></script>
+  <script defer src="rain.js?v=homefast1"></script>
 </head>
 <body>
   <div class="journey" id="journey">
     <div id="panorama" aria-hidden="true">
       <img id="mist" src="assets/mist.webp" alt="" fetchpriority="high">
-      <img id="sky" src="assets/sky.webp" alt="">
+      <img id="sky" data-src="assets/sky.webp" alt="">
       <picture>
-        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/valley-p.webp">
-        <img id="valley" src="assets/valley.webp" alt="">
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" data-srcset="assets/valley-p.webp">
+        <img id="valley" data-src="assets/valley.webp" alt="">
       </picture>
-      <img id="stars" src="assets/stars.webp" alt="" fetchpriority="low">
-      <img id="lake" src="assets/lake.webp" alt="" fetchpriority="low">
+      <img id="stars" data-src="assets/stars.webp" alt="" fetchpriority="low">
+      <img id="lake" data-src="assets/lake.webp" alt="" fetchpriority="low">
       <picture>
-        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/valley-p.webp">
-        <img id="plain" src="assets/valley.webp" alt="">
-      </picture>
-      <picture>
-        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/spring-p.webp">
-        <img id="spring" src="assets/spring.webp" alt="" fetchpriority="low">
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" data-srcset="assets/valley-p.webp">
+        <img id="plain" data-src="assets/valley.webp" alt="">
       </picture>
       <picture>
-        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" srcset="assets/village-p.webp">
-        <img id="village" src="assets/village.webp" alt="" fetchpriority="low">
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" data-srcset="assets/spring-p.webp">
+        <img id="spring" data-src="assets/spring.webp" alt="" fetchpriority="low">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio:9/10), (max-width:650px) and (orientation:portrait)" data-srcset="assets/village-p.webp">
+        <img id="village" data-src="assets/village.webp" alt="" fetchpriority="low">
       </picture>
       <div id="exposure"></div>
       <canvas id="lights"></canvas>
       <canvas id="dragon"></canvas>
       <div id="standin">
         <img src="assets/pose-0.webp" alt="" fetchpriority="high">
-        <img src="assets/pose-1.webp" alt="" fetchpriority="low" hidden>
+        <img data-src="assets/pose-1.webp" alt="" fetchpriority="low" hidden>
         <img data-flight alt="" hidden>
       </div>
       <div id="veil"></div>
